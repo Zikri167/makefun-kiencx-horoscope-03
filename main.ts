@@ -1,25 +1,21 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
-// One deterministic line: Libra weighs every word and softens the code
-// review — then meets the softened comment again, quoted in the
-// postmortem, where kind words keep their receipts.
-const entry =
+// The whole entry is one horoscope line. Libra, ruled by Venus, weighs
+// every word before speaking — so the code review gets softened, kindly,
+// and the postmortem later quotes the softened comment back, verbatim.
+const horoscope =
   "Libra: Venus weighs every word; you will soften the code review, and the softened comment will be quoted in the postmortem.";
 
-// Fail loudly rather than write an entry the gate refuses: the scorer
-// wants UTF-8 text of 1–159 characters, not only whitespace, one line.
-const charCount = [...entry].length;
-if (
-  charCount < 1 ||
-  charCount > 159 ||
-  entry.trim() === "" ||
-  entry.includes("\n") ||
-  entry.includes("\r")
-) {
-  throw new Error(`entry out of gate: ${charCount} characters`);
+// The gate accepts UTF-8 text of 1 to 159 characters on a single line.
+// Refuse to write anything outside that window instead of shipping a
+// file the scorer would mark invalid.
+const length = [...horoscope].length;
+const breaksLine = horoscope.includes("\n") || horoscope.includes("\r");
+if (length < 1 || length > 159 || horoscope.trim() === "" || breaksLine) {
+  throw new Error(`horoscope length ${length} is outside the gate`);
 }
 
-const OUTPUT_PATH = "/output/entry.txt";
-mkdirSync(dirname(OUTPUT_PATH), { recursive: true });
-writeFileSync(OUTPUT_PATH, entry, "utf8");
+const destination = "/output/entry.txt";
+mkdirSync(dirname(destination), { recursive: true });
+writeFileSync(destination, horoscope, "utf8");

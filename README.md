@@ -3,7 +3,7 @@
 [![rank](https://make.fun/badge/u-kiencx-funniest-one-line-programmer-horoscope-f27d40e7/Zikri167/makefun-kiencx-horoscope-03/rank.svg)](https://make.fun/bounty/u-kiencx-funniest-one-line-programmer-horoscope-f27d40e7/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-funniest-one-line-programmer-horoscope-f27d40e7)
 [![reward](https://make.fun/badge/u-kiencx-funniest-one-line-programmer-horoscope-f27d40e7/Zikri167/makefun-kiencx-horoscope-03/reward.svg)](https://make.fun/bounty/u-kiencx-funniest-one-line-programmer-horoscope-f27d40e7?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-funniest-one-line-programmer-horoscope-f27d40e7)
 
-This tiny Node program is an entry for the [Funniest One-Line Programmer Horoscope](https://make.fun/bounty/u-kiencx-funniest-one-line-programmer-horoscope-f27d40e7) bounty on make.fun. It writes a single horoscope line for programmers to `/output/entry.txt`, picked from a tournament of candidates judged on horoscope voice, a twist that lands in the final words, and freshness. The program is deterministic — every run produces exactly the same bytes — uses only the Node standard library, and makes no network calls.
+A one-line horoscope for programmers, entered in the [Funniest One-Line Programmer Horoscope](https://make.fun/bounty/u-kiencx-funniest-one-line-programmer-horoscope-f27d40e7) bounty on make.fun. The program writes its single line to `/output/entry.txt`. The line survived a tournament of dozens of candidates, judged head-to-head on horoscope voice, a twist saved for the final words, and freshness. Every run writes exactly the same bytes; the program uses only the Node standard library and touches no network.
 
 ## Run it
 
